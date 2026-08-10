@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+/* Archivo Variable (latin only, self-hosted) */
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./assets/archivo-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* ============================================================
+   Islam Din Interior — design system (Tailwind v4)
+   Theme: Midnight, "firelight in a dark room"
+   Dials: VARIANCE 8 · MOTION 7 · DENSITY 4
+   ============================================================ */
+
+@theme {
+  /* palette */
+  --color-ink: #12100d;
+  --color-ink-900: #191510;
+  --color-ink-800: #211c15;
+  --color-ink-700: #2b251c;
+  --color-bone: #f2ede2;
+  --color-sand: #a79e90;
+  --color-mute: #6e6658;
+  --color-ember: #d9a514;
+  --color-ember-hi: #f5cf5c;
+  --color-ember-deep: #a97f10;
+
+  /* hairline */
+  --color-line: rgba(242, 237, 226, 0.12);
+  --color-line-soft: rgba(242, 237, 226, 0.07);
+
+  /* type */
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* shape (one radius system: pills / tiles 16 / inputs 10) */
+  --radius-tile: 16px;
+  --radius-input: 10px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember-hi);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* soft cinematic vignette over the whole page for depth */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 90% at 50% 0%,
+      transparent 55%,
+      rgba(10, 8, 6, 0.55) 100%
+    );
+  }
+}
+
+@layer components {
+  /* layout container — the single horizontal rhythm */
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1280px;
+    padding-inline: clamp(20px, 5vw, 48px);
+  }
+
+  /* section vertical rhythm — one scale, used everywhere */
+  .section-y {
+    padding-block: clamp(84px, 11vw, 160px);
+  }
+
+  /* mono eyebrow label */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-ember-hi);
+  }
+
+  /* editorial serif italic accent word */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0;
+    color: var(--color-ember-hi);
+  }
+
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  /* apple-style large rounded panel section */
+  .section-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-ink-900);
+    border-radius: clamp(28px, 4vw, 48px);
+  }
+
+  /* inner ambient glow, sits behind content */
+  .panel-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        60% 45% at 85% 0%,
+        rgba(217, 165, 20, 0.14),
+        transparent 60%
+      ),
+      radial-gradient(
+        50% 40% at 8% 100%,
+        rgba(217, 165, 20, 0.08),
+        transparent 60%
+      );
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1;
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-ember);
+    color: var(--color-ink);
+    box-shadow: 0 12px 34px -14px rgba(217, 165, 20, 0.65);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-ember-hi);
+  }
+
+  /* subtle light sweep on hover, like polished glass */
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -70%;
+    height: 100%;
+    width: 45%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.45),
+      transparent
+    );
+    transform: skewX(-22deg);
+    transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-primary:hover::after {
+    left: 130%;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    color: var(--color-bone);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-mute);
+    background-color: var(--color-ink-900);
+  }
+}
+
+/* cinematic film grain — fixed, pointer-events none, never scrolls */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
